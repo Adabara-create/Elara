@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elara Studio – Web & Digital Design Agency</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-deep: #1A3C6E;
+      --blue-mid: #2E7EE8;
+      --blue-light: #EBF3FD;
+      --white: #ffffff;
+      --grey-bg: #F4F7FB;
+      --text-dark: #1a1a2e;
+      --text-muted: #5a6a82;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--blue-deep);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(26,60,110,0.18);
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--white) !important;
+      letter-spacing: -0.5px;
+    }
+    .navbar-brand span { color: var(--blue-mid); }
+    .navbar-nav .nav-link {
+      color: rgba(255,255,255,0.82) !important;
+      font-weight: 500;
+      font-size: 0.92rem;
+      margin-left: 8px;
+      transition: color 0.2s;
+    }
+    .navbar-nav .nav-link:hover { color: var(--white) !important; }
+    .navbar-toggler { border-color: rgba(255,255,255,0.3); }
+    .navbar-toggler-icon { filter: invert(1); }
+    .btn-nav {
+      background: var(--blue-mid);
+      color: var(--white) !important;
+      border-radius: 6px;
+      padding: 7px 20px !important;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-nav:hover { background: #1a6fd4 !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--blue-deep);
+      position: relative;
+      overflow: hidden;
+      padding: 90px 0 70px;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+      margin-bottom: -40px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(46,126,232,0.13);
+      top: -120px; right: -100px;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(46,126,232,0.09);
+      bottom: 30px; left: -80px;
+    }
+    .hero-label {
+      display: inline-block;
+      background: rgba(46,126,232,0.18);
+      color: #7eb8f7;
+      border: 1px solid rgba(46,126,232,0.3);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--blue-mid); }
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 34px;
+    }
+    .btn-primary-custom {
+      background: var(--blue-mid);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 13px 32px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 18px rgba(46,126,232,0.35);
+    }
+    .btn-primary-custom:hover {
+      background: #1a6fd4;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(46,126,232,0.45);
+      color: var(--white);
+    }
+    .btn-outline-custom {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 8px;
+      padding: 11px 28px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .btn-outline-custom:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+    .hero-stat-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(8px);
+      position: relative;
+      z-index: 1;
+    }
+    .hero-card-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-card-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-card-item:first-child { padding-top: 0; }
+    .hero-card-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--blue-mid);
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .hero-card-text strong {
+      display: block;
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .hero-card-text span {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.76rem;
+    }
+
+    /* ── SERVICES ── */
+    .section { padding: 80px 0; }
+    .section-grey { background: var(--grey-bg); }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--blue-deep);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      line-height: 1.7;
+      max-width: 520px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 32px 28px;
+      border: 1.5px solid #e2ebf8;
+      transition: box-shadow 0.25s, transform 0.2s, border-color 0.2s;
+      height: 100%;
+    }
+    .service-card:hover {
+      box-shadow: 0 12px 36px rgba(26,60,110,0.12);
+      transform: translateY(-4px);
+      border-color: var(--blue-mid);
+    }
+    .service-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: var(--blue-light);
+      color: var(--blue-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .service-card:hover .service-icon {
+      background: var(--blue-mid);
+      color: var(--white);
+    }
+    .service-card h5 {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--blue-deep);
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ── WHY US ── */
+    .why-item {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 28px;
+      align-items: flex-start;
+    }
+    .why-num {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--blue-deep);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .why-text h6 {
+      font-weight: 700;
+      font-size: 0.97rem;
+      color: var(--blue-deep);
+      margin-bottom: 4px;
+    }
+    .why-text p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .why-visual {
+      background: var(--blue-deep);
+      border-radius: 18px;
+      padding: 36px;
+      color: white;
+      height: 100%;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .why-visual h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .why-visual p { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.7; }
+    .badge-pill {
+      display: inline-block;
+      background: rgba(46,126,232,0.2);
+      color: #7eb8f7;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin: 4px 4px 0 0;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--blue-deep);
+      color: white;
+    }
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .form-label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--blue-deep);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      border: 1.5px solid #d9e5f4;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      color: var(--text-dark);
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 3px rgba(46,126,232,0.1);
+    }
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .contact-info-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(46,126,232,0.15);
+      color: #7eb8f7;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-info-text strong { display: block; font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 2px; }
+    .contact-info-text span { font-size: 0.92rem; color: white; font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f2447;
+      color: rgba(255,255,255,0.55);
+      padding: 28px 0;
+      font-size: 0.85rem;
+    }
+    footer a { color: rgba(255,255,255,0.55); text-decoration: none; }
+    footer a:hover { color: white; }
+    .footer-brand { font-weight: 800; color: white; font-size: 1.1rem; }
+    .footer-brand span { color: var(--blue-mid); }
+
+    /* ── UTILITIES ── */
+    .mt-hero { margin-top: 70px; }
+
+    @media (max-width: 768px) {
+      .hero { clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%); padding: 60px 0 80px; }
+      .hero-stats { gap: 20px; }
+      .mt-hero { margin-top: 40px; }
+      .why-visual { margin-top: 24px; }
+      .contact-form-wrap { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">Elara<span></span> Studio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#why-us">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <a class="nav-link btn-nav" href="#contact">Get a Quote</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 position-relative" style="z-index:1">
+        <div class="hero-label">✦ Digital Design Agency</div>
+        <h1>We Build <span>Digital</span><br>Experiences That Work</h1>
+        <p>From stunning websites and e-commerce platforms to digital marketing materials — we help businesses look great and grow online.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#contact" class="btn btn-primary-custom">Start a Project</a>
+          <a href="#services" class="btn btn-outline-custom">Our Services</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">150+</div>
+            <div class="hero-stat-label">Projects Done</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,0.15)"></div>
+          <div>
+            <div class="hero-stat-num">80+</div>
+            <div class="hero-stat-label">Happy Clients</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,0.15)"></div>
+          <div>
+            <div class="hero-stat-num">5★</div>
+            <div class="hero-stat-label">Client Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="hero-card">
+          <div class="hero-card-item">
+            <div class="hero-card-icon"><i class="bi bi-globe2"></i></div>
+            <div class="hero-card-text">
+              <strong>Website Design</strong>
+              <span>Modern, responsive websites</span>
+            </div>
+          </div>
+          <div class="hero-card-item">
+            <div class="hero-card-icon"><i class="bi bi-bag-check"></i></div>
+            <div class="hero-card-text">
+              <strong>E-Commerce Platforms</strong>
+              <span>Sell online with ease</span>
+            </div>
+          </div>
+          <div class="hero-card-item">
+            <div class="hero-card-icon"><i class="bi bi-window-stack"></i></div>
+            <div class="hero-card-text">
+              <strong>Digital Platforms</strong>
+              <span>Custom web applications</span>
+            </div>
+          </div>
+          <div class="hero-card-item">
+            <div class="hero-card-icon"><i class="bi bi-image"></i></div>
+            <div class="hero-card-text">
+              <strong>Flyers & Graphics</strong>
+              <span>Eye-catching business designs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section mt-hero" id="services">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Services Built for Your Business</h2>
+      <p class="section-sub mx-auto">We design and build everything your brand needs to stand out and succeed in the digital world.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-layout-wtf"></i></div>
+          <h5>Website Design</h5>
+          <p>Clean, professional, and mobile-friendly websites tailored to your brand and business goals.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-cart4"></i></div>
+          <h5>E-Commerce Platforms</h5>
+          <p>Full-featured online stores with secure payments, product management, and great user experience.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-cpu"></i></div>
+          <h5>Digital Platforms</h5>
+          <p>Custom web applications and digital solutions that streamline your business operations.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-palette2"></i></div>
+          <h5>Flyers & Business Graphics</h5>
+          <p>Professionally designed flyers, banners, and digital marketing materials that grab attention.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-grey" id="why-us">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">A Partner You Can Count On</h2>
+        <p class="section-sub mb-5">We don't just deliver designs — we deliver results that help your business grow.</p>
+
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div class="why-text">
+            <h6>Tailored to Your Brand</h6>
+            <p>Every project starts with understanding your business. No templates — everything is built specifically for you.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div class="why-text">
+            <h6>Fast Turnaround</h6>
+            <p>We respect your time. Our streamlined process means you get quality work delivered on schedule.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div class="why-text">
+            <h6>Affordable Pricing</h6>
+            <p>Great design doesn't have to break the bank. We offer competitive rates for businesses of all sizes.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div class="why-text">
+            <h6>Ongoing Support</h6>
+            <p>We're here even after launch — for updates, changes, or anything else your business needs.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="why-visual">
+          <h3>Ready to grow your brand online?</h3>
+          <p>Join the businesses we've helped establish a strong, professional digital presence. Whether you're starting fresh or upgrading your existing look — we've got you.</p>
+          <div class="mt-4">
+            <span class="badge-pill">Web Design</span>
+            <span class="badge-pill">E-Commerce</span>
+            <span class="badge-pill">Branding</span>
+            <span class="badge-pill">Flyers</span>
+            <span class="badge-pill">Digital Platforms</span>
+            <span class="badge-pill">UI/UX</span>
+          </div>
+          <a href="#contact" class="btn btn-primary-custom mt-4 d-inline-block">Work With Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="row align-items-start gy-5">
+      <div class="col-lg-5">
+        <div class="section-label" style="color:#7eb8f7">Contact Us</div>
+        <h2 class="section-title" style="color:white">Let's Start Your Project</h2>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.95rem;line-height:1.7;margin-bottom:36px;">
+          Have a project in mind? Tell us about it. We'll get back to you within 24 hours with a free consultation.
+        </p>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div class="contact-info-text">
+            <strong>Email Us</strong>
+            <span>elarastudios04@gmail.com</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div class="contact-info-text">
+            <strong>Call / WhatsApp</strong>
+            <span>+234 807 544 9581</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="contact-info-text">
+            <strong>Location</strong>
+            <span>Abuja, Nigeria</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 offset-lg-1">
+        <div class="contact-form-wrap">
+          <h5 style="font-weight:700;color:var(--blue-deep);margin-bottom:24px;">Send Us a Message</h5>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-control" placeholder="e.g. John Doe"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" placeholder="you@example.com"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Service Needed</label>
+              <select class="form-control">
+                <option value="">Select a service...</option>
+                <option>Website Design</option>
+                <option>E-Commerce Platform</option>
+                <option>Digital Platform</option>
+                <option>Flyers / Graphics</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Tell Us About Your Project</label>
+              <textarea class="form-control" rows="4" placeholder="Brief description of what you need..."></textarea>
+            </div>
+            <div class="col-12 mt-1">
+              <button class="btn btn-primary-custom w-100" type="button">Send Message <i class="bi bi-arrow-right ms-1"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row align-items-center gy-3">
+      <div class="col-md-4">
+        <div class="footer-brand">Elara<span> Studio</span></div>
+        <div class="mt-1" style="font-size:0.8rem">Designing the digital future.</div>
+      </div>
+      <div class="col-md-4 text-md-center">
+        <a href="#services" class="me-3">Services</a>
+        <a href="#why-us" class="me-3">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="me-3"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="me-3"><i class="bi bi-linkedin"></i></a>
+        <a href="#"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,0.08);margin:18px 0 14px"/>
+    <div class="text-center" style="font-size:0.8rem">© 2025 Elara Studio. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
